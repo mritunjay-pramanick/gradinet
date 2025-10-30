@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Gradient Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #555;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .colors-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .color-item:hover {
+            background: #f0f1f3;
+        }
+
+        .color-picker-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        input[type="color"] {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+            min-width: 100px;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .position-input {
+            width: 70px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            padding: 8px 12px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .remove-btn:hover {
+            background: #dc2626;
+        }
+
+        .add-color-btn {
+            padding: 12px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .add-color-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .gradient-type {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .gradient-type button {
+            flex: 1;
+            min-width: 80px;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #555;
+            transition: all 0.3s;
+        }
+
+        .gradient-type button.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .gradient-type button:hover {
+            border-color: #667eea;
+        }
+
+        .direction-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+        }
+
+        .direction-buttons button {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #555;
+            transition: all 0.3s;
+        }
+
+        .direction-buttons button.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .direction-buttons button:hover {
+            border-color: #667eea;
+        }
+
+        .preview {
+            width: 100%;
+            height: 250px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .code-section {
+            margin-bottom: 20px;
+        }
+
+        .code-box {
+            background: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #333;
+            word-wrap: break-word;
+            margin-top: 10px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .copy-btn {
+            width: 100%;
+            padding: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .copy-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        .copy-btn.copied {
+            background: #10b981;
+        }
+
+        .hint {
+            font-size: 0.8rem;
+            color: #888;
+            font-weight: normal;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .color-item {
+                flex-wrap: wrap;
+            }
+
+            .color-picker-wrapper {
+                width: 100%;
+            }
+
+            .gradient-type button,
+            .direction-buttons button {
+                min-width: 70px;
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+
+            input[type="color"] {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CSS Gradient Generator</h1>
+
+        <div class="controls">
+            <!-- Color Stops -->
+            <div class="control-group">
+                <label>
+                    Color Stops 
+                    <span class="hint">(Add multiple colors for rich gradients)</span>
+                </label>
+                <div class="colors-container" id="colors-container"></div>
+                <button class="add-color-btn" id="add-color-btn">
+                    <span>➕</span> Add Color
+                </button>
+            </div>
+
+            <!-- Gradient Type -->
+            <div class="control-group">
+                <label>Gradient Type</label>
+                <div class="gradient-type">
+                    <button class="active" data-type="linear">Linear</button>
+                    <button data-type="radial">Radial</button>
+                </div>
+            </div>
+
+            <!-- Direction (for linear) -->
+            <div class="control-group" id="direction-group">
+                <label>Direction</label>
+                <div class="direction-buttons">
+                    <button class="active" data-direction="to right">Right</button>
+                    <button data-direction="to left">Left</button>
+                    <button data-direction="to bottom">Bottom</button>
+                    <button data-direction="to top">Top</button>
+                    <button data-direction="to bottom right">Diagonal ↘</button>
+                    <button data-direction="135deg">Diagonal ↗</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Box -->
+        <div class="preview" id="preview"></div>
+
+        <!-- CSS Code Display -->
+        <div class="code-section">
+            <label>CSS Code</label>
+            <div class="code-box" id="css-code"></div>
+        </div>
+
+        <!-- Copy Button -->
+        <button class="copy-btn" id="copy-btn">Copy CSS Code</button>
+    </div>
+
+    <script>
+        // State variables
+        let gradientType = 'linear';
+        let direction = 'to right';
+        let colorStops = [
+            { color: '#667eea', position: 0 },
+            { color: '#764ba2', position: 100 }
+        ];
+
+        // Get DOM elements
+        const colorsContainer = document.getElementById('colors-container');
+        const addColorBtn = document.getElementById('add-color-btn');
+        const preview = document.getElementById('preview');
+        const cssCodeBox = document.getElementById('css-code');
+        const copyBtn = document.getElementById('copy-btn');
+        const typeButtons = document.querySelectorAll('.gradient-type button');
+        const directionButtons = document.querySelectorAll('.direction-buttons button');
+        const directionGroup = document.getElementById('direction-group');
+
+        // Render all color stops
+        function renderColorStops() {
+            colorsContainer.innerHTML = '';
+            
+            colorStops.forEach((stop, index) => {
+                const colorItem = document.createElement('div');
+                colorItem.className = 'color-item';
+                
+                colorItem.innerHTML = `
+                    <div class="color-picker-wrapper">
+                        <input type="color" value="${stop.color}" data-index="${index}" class="color-input">
+                        <input type="text" value="${stop.color}" data-index="${index}" class="color-text">
+                        <input type="number" value="${stop.position}" min="0" max="100" data-index="${index}" class="position-input" placeholder="%">
+                        <span style="font-size: 0.8rem; color: #888;">%</span>
+                    </div>
+                    ${colorStops.length > 2 ? `<button class="remove-btn" data-index="${index}">Remove</button>` : ''}
+                `;
+                
+                colorsContainer.appendChild(colorItem);
+            });
+
+            // Add event listeners to all inputs
+            attachColorInputListeners();
+        }
+
+        // Attach event listeners to color inputs
+        function attachColorInputListeners() {
+            // Color picker inputs
+            document.querySelectorAll('.color-input').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    colorStops[index].color = e.target.value;
+                    updateGradient();
+                    syncColorText(index);
+                });
+            });
+
+            // Color text inputs
+            document.querySelectorAll('.color-text').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    colorStops[index].color = e.target.value;
+                    updateGradient();
+                    syncColorPicker(index);
+                });
+            });
+
+            // Position inputs
+            document.querySelectorAll('.position-input').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    let value = parseInt(e.target.value);
+                    if (isNaN(value)) value = 0;
+                    value = Math.max(0, Math.min(100, value));
+                    colorStops[index].position = value;
+                    updateGradient();
+                });
+            });
+
+            // Remove buttons
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    removeColorStop(index);
+                });
+            });
+        }
+
+        // Sync color text with picker
+        function syncColorText(index) {
+            const textInput = document.querySelector(`.color-text[data-index="${index}"]`);
+            if (textInput) {
+                textInput.value = colorStops[index].color;
+            }
+        }
+
+        // Sync color picker with text
+        function syncColorPicker(index) {
+            const colorInput = document.querySelector(`.color-input[data-index="${index}"]`);
+            if (colorInput) {
+                colorInput.value = colorStops[index].color;
+            }
+        }
+
+        // Add new color stop
+        addColorBtn.addEventListener('click', () => {
+            // Calculate a position between existing stops
+            const newPosition = colorStops.length > 0 
+                ? Math.round(100 / (colorStops.length + 1) * colorStops.length)
+                : 50;
+            
+            colorStops.push({
+                color: '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0'),
+                position: newPosition
+            });
+            
+            renderColorStops();
+            updateGradient();
+        });
+
+        // Remove color stop
+        function removeColorStop(index) {
+            if (colorStops.length > 2) {
+                colorStops.splice(index, 1);
+                renderColorStops();
+                updateGradient();
+            }
+        }
+
+        // Update gradient preview and CSS code
+        function updateGradient() {
+            // Sort color stops by position
+            const sortedStops = [...colorStops].sort((a, b) => a.position - b.position);
+            
+            // Build color stops string
+            const colorStopsStr = sortedStops
+                .map(stop => `${stop.color} ${stop.position}%`)
+                .join(', ');
+            
+            let gradientCSS;
+            
+            if (gradientType === 'linear') {
+                gradientCSS = `linear-gradient(${direction}, ${colorStopsStr})`;
+            } else {
+                gradientCSS = `radial-gradient(circle, ${colorStopsStr})`;
+            }
+
+            preview.style.background = gradientCSS;
+            cssCodeBox.textContent = `background: ${gradientCSS};`;
+        }
+
+        // Handle gradient type change (Linear/Radial)
+        typeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                typeButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                gradientType = btn.dataset.type;
+                
+                // Show/hide direction controls
+                directionGroup.style.display = gradientType === 'linear' ? 'flex' : 'none';
+                updateGradient();
+            });
+        });
+
+        // Handle direction change
+        directionButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                directionButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                direction = btn.dataset.direction;
+                updateGradient();
+            });
+        });
+
+        // Copy CSS code to clipboard
+        copyBtn.addEventListener('click', () => {
+            const cssText = cssCodeBox.textContent;
+            navigator.clipboard.writeText(cssText).then(() => {
+                copyBtn.textContent = '✓ Copied!';
+                copyBtn.classList.add('copied');
+                
+                setTimeout(() => {
+                    copyBtn.textContent = 'Copy CSS Code';
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            });
+        });
+
+        // Initialize on page load
+        renderColorStops();
+        updateGradient();
+    </script>
+</body>
+</html>
